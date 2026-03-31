@@ -30,6 +30,39 @@ Designed using \*\*MVC architecture\*\* for scalability and maintainability.
 
 \---
 
+Sequence Diagram
+User        Frontend      API/Auth Layer     Backend Service     Database     Email     Logger
+ |              |               |                   |               |           |          |
+ | Open App     |               |                   |               |           |          |
+ |------------->|               |                   |               |           |          |
+
+ |              | GET /menu     |                   |               |           |          |
+ |              |------------->| Validate Request   |               |           |          |
+ |              |              |------------------->| Fetch Menu    |           |          |
+ |              |              |                   |--------------->|           |          |
+ |              |              |                   | Menu Data      |           |          |
+ |              |              |<-------------------|               |           |          |
+ |              |<-------------|                   |               |           |          |
+
+ | Add to Cart  |               |                   |               |           |          |
+ |------------->| (local state) |                   |               |           |          |
+
+ | Place Order  |               |                   |               |           |          |
+ |------------->| POST /order   |                   |               |           |          |
+ |              |------------->| Authenticate User  |               |           |          |
+ |              |              |------------------->| Validate Data |           |          |
+ |              |              |                   |--------------->| Save Order|
+ |              |              |                   |--------------->| Update Inventory
+ |              |              |                   |<---------------| Success   |
+
+ |              |              |                   | Log Event --------------------------->|
+ |              |              |                   | Send Email ------------------------->|
+ |              |              |                   |<------------------------------------|
+
+ |              |<-------------| Response (Order ID, Status)        |           |          |
+ | Show Success |               |                   |               |           |          |
+ |<-------------|               |                   |               |           |          |
+
 
 
 \##  Modules
