@@ -6,7 +6,8 @@
 
 
 
-A \*\*Food Ordering Application\*\* that enables users to browse restaurants, view menus, add items to cart, and place or cancel orders.
+A \*\*Food Ordering Application\*\* It allows users to browse food items (Pizza, Cold Drinks, Breads), add them to a cart, place orders securely, and receive confirmations.
+
 
 Designed using \*\*MVC architecture\*\* for scalability and maintainability.
 
